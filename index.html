@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Quản Lý Địa Bàn • Liquid Glass</title>
+
+  <!-- Web App / Add to Home Screen Metadata -->
+  <meta name="application-name" content="Địa Bàn" />
+  <meta name="apple-mobile-web-app-title" content="Địa Bàn" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#1c0b04" />
+
+  <!-- High-Res Embedded SVG App Icon (Navy + Orange Pin) -->
+  <link id="faviconLink" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%231e3a8a'/%3E%3Cstop offset='100%25' stop-color='%230f172a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='120' fill='url(%23g)'/%3E%3Crect x='24' y='24' width='464' height='464' rx='102' fill='none' stroke='rgba(255,255,255,0.35)' stroke-width='8'/%3E%3Ccircle cx='256' cy='256' r='168' fill='%23f97316' fill-opacity='0.18'/%3E%3Cpath d='M256 108c-66.3 0-120 53.7-120 120 0 84 120 184 120 184s120-100 120-184c0-66.3-53.7-120-120-120z' fill='%23f97316'/%3E%3Ccircle cx='256' cy='228' r='44' fill='%23ffffff'/%3E%3C/svg%3E" />
+  <link id="appleTouchIcon" rel="apple-touch-icon" sizes="512x512" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' fill='%230f172a'/%3E%3Ccircle cx='256' cy='256' r='176' fill='%23f97316' fill-opacity='0.15'/%3E%3Cpath d='M256 108c-66.3 0-120 53.7-120 120 0 84 120 184 120 184s120-100 120-184c0-66.3-53.7-120-120-120z' fill='%23f97316'/%3E%3Ccircle cx='256' cy='228' r='44' fill='%23ffffff'/%3E%3C/svg%3E" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Dynamically render crisp 512x512 PNG for iOS Apple Touch Icon & Android Web Manifest -->
+  <script>
+    (function setupMobileAppIcons() {
+      try {
+        const size = 512;
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+
+        const grad = ctx.createLinearGradient(0, 0, size, size);
+        grad.addColorStop(0, '#1e3a8a');
+        grad.addColorStop(1, '#0f172a');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, size, size);
+
+        ctx.beginPath();
+        ctx.arc(256, 256, 178, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(249, 115, 22, 0.16)';
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.moveTo(256, 106);
+        ctx.bezierCurveTo(188, 106, 134, 160, 134, 228);
+        ctx.bezierCurveTo(134, 314, 256, 412, 256, 412);
+        ctx.bezierCurveTo(256, 412, 378, 314, 378, 228);
+        ctx.bezierCurveTo(378, 160, 324, 106, 256, 106);
+        ctx.closePath();
+        ctx.fillStyle = '#f97316';
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(256, 226, 44, 0, Math.PI * 2);
+        ctx.fillStyle = '#ffffff';
+        ctx.fill();
+
+        const pngDataUrl = canvas.toDataURL('image/png');
+
+        const appleIcon = document.getElementById('appleTouchIcon');
+        if (appleIcon) appleIcon.href = pngDataUrl;
+
+        const favIcon = document.getElementById('faviconLink');
+        if (favIcon) {
+          favIcon.type = 'image/png';
+          favIcon.href = pngDataUrl;
+        }
+
+        const manifest = {
+          name: 'Quản Lý Địa Bàn',
+          short_name: 'Địa Bàn',
+          start_url: '.',
+          display: 'standalone',
+          background_color: '#1c0b04',
+          theme_color: '#1c0b04',
+          icons: [
+            {
+              src: pngDataUrl,
+              sizes: '512x512',
+              type: 'image/png',
+              purpose: 'any maskable'
+            }
+          ]
+        };
+        const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+        const manifestUrl = URL.createObjectURL(manifestBlob);
+        const manifestLink = document.createElement('link');
+        manifestLink.rel = 'manifest';
+        manifestLink.href = manifestUrl;
+        document.head.appendChild(manifestLink);
+      } catch (e) {}
+    })();
+  </script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              50: '#f0f5ff',
+              100: '#e0eaff',
+              200: '#c2d6ff',
+              300: '#94b8ff',
+              400: '#5c90ff',
+              500: '#3366ff',
+              600: '#1d4ed8',
+              700: '#1e3a8a',
+              800: '#172554',
+              900: '#0f172a',
+              950: '#070b14',
+            },
+            brand: {
+              orange: '#f97316',
+              orangeHover: '#ea580c',
+              orangeLight: 'rgba(255, 237, 213, 0.72)',
+              orangeBorder: 'rgba(251, 146, 60, 0.5)',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* ==========================================================================
+       ULTRA-TRANSLUCENT LIQUID GLASS / iOS 27 (LUXURY ESPRESSO TO WARM BROWN)
+       ========================================================================== */
+    :root {
+      --glass-ultra-bg: rgba(255, 255, 255, 0.16);
+      --glass-ultra-bg-hover: rgba(255, 255, 255, 0.24);
+      --glass-modal-bg: rgba(255, 255, 255, 0.86);
+      --glass-border: rgba(255, 255, 255, 0.34);
+      --glass-shadow: 0 12px 32px -6px rgba(18, 7, 2, 0.42), 0 4px 12px -2px rgba(18, 7, 2, 0.24);
+      --glass-specular: inset 0 1px 0 0 rgba(255, 255, 255, 0.45), inset 0 -1px 0 0 rgba(255, 255, 255, 0.1);
+    }
+
+    html, body {
+      min-height: 100%;
+      color: #ffffff;
+      -webkit-tap-highlight-color: transparent;
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: env(safe-area-inset-bottom);
+      overflow-x: hidden;
+      background: linear-gradient(135deg, #1c0b04 0%, #331609 35%, #4a2210 70%, #5c2d16 100%) !important;
+      background-attachment: fixed !important;
+      background-size: cover !important;
+    }
+
+    /* Crisp text contrast helper over translucent glass */
+    .glass-text-primary {
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(18, 7, 2, 0.55);
+    }
+
+    .glass-text-secondary {
+      color: rgba(255, 255, 255, 0.85);
+      text-shadow: 0 1px 2px rgba(18, 7, 2, 0.48);
+    }
+
+    /* Ambient Glowing Orbs Layer (Espresso & Warm Bronze Brown) */
+    .liquid-wallpaper {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .liquid-orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(95px);
+      opacity: 0.75;
+      animation: floatOrb 18s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+
+    .orb-1 {
+      width: 54vw;
+      height: 54vw;
+      max-width: 600px;
+      max-height: 600px;
+      top: -12%;
+      left: -10%;
+      background: radial-gradient(circle, rgba(62, 27, 11, 0.72) 0%, rgba(28, 11, 4, 0.06) 72%);
+    }
+
+    .orb-2 {
+      width: 50vw;
+      height: 50vw;
+      max-width: 560px;
+      max-height: 560px;
+      top: 24%;
+      right: -12%;
+      background: radial-gradient(circle, rgba(110, 56, 29, 0.58) 0%, rgba(51, 22, 9, 0.08) 72%);
+      animation-delay: -6s;
+    }
+
+    .orb-3 {
+      width: 58vw;
+      height: 58vw;
+      max-width: 650px;
+      max-height: 650px;
+      bottom: -16%;
+      left: 14%;
+      background: radial-gradient(circle, rgba(133, 72, 41, 0.55) 0%, rgba(74, 34, 16, 0.08) 72%);
+      animation-delay: -11s;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(3%, 4%, 0) scale(1.06); }
+      100% { transform: translate3d(-3%, -2%, 0) scale(0.96); }
+    }
+
+    /* Ultra-Translucent Floating Header */
+    .liquid-header-glass {
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow), var(--glass-specular);
+    }
+
+    /* Brand Logo Badge (Rounded Orange Squircle with Crisp White Map Pin) */
+    .brand-logo-badge {
+      border-radius: 11px;
+      background: linear-gradient(135deg, #fb923c 0%, #f97316 50%, #ea580c 100%);
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      box-shadow: 0 5px 14px -2px rgba(234, 88, 12, 0.52), inset 0 1px 1px rgba(255, 255, 255, 0.6);
+    }
+
+    /* Ultra-Translucent Core Surface (Stat pills, Segmented switch, Table shell) */
+    .liquid-glass {
+      background: var(--glass-ultra-bg);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow), var(--glass-specular);
+    }
+
+    /* Elevated Glass for Modals / Sheets (Readable input surface) */
+    .liquid-glass-elevated {
+      background: var(--glass-modal-bg);
+      backdrop-filter: blur(32px) saturate(200%);
+      -webkit-backdrop-filter: blur(32px) saturate(200%);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 24px 60px -12px rgba(24, 10, 3, 0.45), inset 0 1px 1.5px rgba(255, 255, 255, 0.95);
+      color: #0f172a;
+    }
+
+    /* Ultra-Translucent Staff Card */
+    .liquid-glass-card {
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.14) 100%);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow), var(--glass-specular);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .liquid-glass-card:hover {
+      transform: translateY(-2px);
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.18) 100%);
+      border-color: rgba(255, 255, 255, 0.58);
+      box-shadow: 0 16px 38px -8px rgba(24, 10, 3, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    }
+
+    /* Translucent Area Pill on Cards & Table */
+    .liquid-pill {
+      background: rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(14px) saturate(170%);
+      -webkit-backdrop-filter: blur(14px) saturate(170%);
+      border: 1px solid rgba(255, 255, 255, 0.38);
+      box-shadow: 0 2px 6px rgba(24, 10, 3, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.42);
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(24, 10, 3, 0.45);
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .liquid-pill:hover {
+      background: rgba(255, 255, 255, 0.34);
+      border-color: rgba(255, 255, 255, 0.65);
+      transform: translateY(-1px) scale(1.015);
+      box-shadow: 0 6px 14px rgba(24, 10, 3, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    }
+
+    .liquid-pill:active {
+      transform: scale(0.97);
+    }
+
+    /* Shared Area Pill (Highlighted Orange Glass) */
+    .liquid-pill-shared {
+      background: linear-gradient(135deg, rgba(249, 115, 22, 0.42) 0%, rgba(234, 88, 12, 0.28) 100%);
+      backdrop-filter: blur(14px) saturate(185%);
+      -webkit-backdrop-filter: blur(14px) saturate(185%);
+      border: 1px solid rgba(253, 186, 116, 0.65);
+      box-shadow: 0 3px 10px rgba(24, 10, 3, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.48);
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(24, 10, 3, 0.5);
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .liquid-pill-shared:hover {
+      background: linear-gradient(135deg, rgba(249, 115, 22, 0.58) 0%, rgba(234, 88, 12, 0.4) 100%);
+      border-color: rgba(255, 237, 213, 0.9);
+      transform: translateY(-1px) scale(1.015);
+    }
+
+    /* Modal option pills (light surface inside modals) */
+    .liquid-modal-item {
+      background: rgba(255, 255, 255, 0.68);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 2px 8px rgba(24, 10, 3, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .liquid-modal-item:hover {
+      background: rgba(255, 255, 255, 0.95);
+      transform: translateY(-1px);
+    }
+
+    /* Ultra-Translucent Search Input */
+    .liquid-input-glass {
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow), var(--glass-specular);
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(24, 10, 3, 0.35);
+      transition: all 0.2s ease;
+    }
+
+    .liquid-input-glass::placeholder {
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .liquid-input-glass:focus {
+      background: rgba(255, 255, 255, 0.26);
+      border-color: rgba(255, 255, 255, 0.75);
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.22), var(--glass-shadow), var(--glass-specular);
+    }
+
+    /* Modal Form Input (Light surface inside modal) */
+    .liquid-modal-input {
+      background: rgba(255, 255, 255, 0.75);
+      border: 1px solid rgba(203, 213, 225, 0.75);
+      box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.05);
+      transition: all 0.2s ease;
+    }
+
+    .liquid-modal-input:focus {
+      background: #ffffff;
+      border-color: #f97316;
+      box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.2);
+    }
+
+    .liquid-btn-primary {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      box-shadow: 0 6px 16px -3px rgba(15, 23, 42, 0.42), inset 0 1px 1px rgba(255, 255, 255, 0.35);
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .liquid-btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 22px -4px rgba(15, 23, 42, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.48);
+    }
+
+    .liquid-btn-primary:active {
+      transform: scale(0.97);
+    }
+
+    .liquid-btn-orange {
+      background: linear-gradient(135deg, #fb923c 0%, #f97316 50%, #ea580c 100%);
+      border: 1px solid rgba(255, 255, 255, 0.52);
+      box-shadow: 0 6px 18px -3px rgba(234, 88, 12, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.6);
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .liquid-btn-orange:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px -4px rgba(234, 88, 12, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.72);
+    }
+
+    .liquid-btn-orange:active {
+      transform: scale(0.97);
+    }
+
+    .liquid-btn-glass {
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(18px) saturate(180%);
+      -webkit-backdrop-filter: blur(18px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      box-shadow: 0 4px 12px rgba(24, 10, 3, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .liquid-btn-glass:hover {
+      background: rgba(255, 255, 255, 0.32);
+      border-color: rgba(255, 255, 255, 0.65);
+      transform: translateY(-1px);
+    }
+
+    .liquid-btn-glass:active {
+      transform: scale(0.97);
+    }
+
+    @keyframes sheetSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(24px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .animate-liquid-modal {
+      animation: sheetSlideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-brand-orange/30 selection:text-white">
+
+  <!-- Ambient Glowing Orbs Background -->
+  <div class="liquid-wallpaper" aria-hidden="true">
+    <div class="liquid-orb orb-1"></div>
+    <div class="liquid-orb orb-2"></div>
+    <div class="liquid-orb orb-3"></div>
+  </div>
+
+  <!-- Floating Ultra-Translucent iOS 27 Glass Header -->
+  <header class="sticky top-0 z-30 px-3 sm:px-6 pt-2.5 sm:pt-3.5">
+    <div class="max-w-6xl mx-auto liquid-header-glass rounded-[22px] sm:rounded-[26px] px-3.5 sm:px-5 h-14 sm:h-15 flex items-center justify-between gap-2">
+      <!-- Brand with Crisp White Solid Map Pin inside Rounded Orange Squircle -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 brand-logo-badge flex items-center justify-center shrink-0" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" class="block shrink-0 drop-shadow-xs">
+            <path fill="#ffffff" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
+            <circle cx="12" cy="9" r="2.75" fill="#f97316"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h1 class="font-bold text-sm sm:text-base tracking-tight glass-text-primary truncate">Quản Lý Địa Bàn</h1>
+          <p class="hidden sm:block text-[11px] font-medium glass-text-secondary leading-none mt-0.5">Phân công & điều phối khu vực</p>
+        </div>
+      </div>
+
+      <!-- Compact Glass Actions -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button onclick="openBackupModal()" class="h-9 sm:h-9.5 px-3 sm:px-3.5 rounded-[14px] liquid-btn-glass text-xs font-semibold glass-text-primary flex items-center gap-1.5 whitespace-nowrap">
+          <svg class="w-3.5 h-3.5 text-amber-300 shrink-0 drop-shadow-xs" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
+          </svg>
+          <span>Sao lưu</span>
+        </button>
+        <button onclick="openStaffModal()" class="h-9 sm:h-9.5 px-3.5 sm:px-4 rounded-[14px] liquid-btn-orange text-xs font-semibold text-white flex items-center gap-1 whitespace-nowrap">
+          <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+          </svg>
+          <span>Thêm</span>
+          <span class="hidden sm:inline">nhân sự</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="relative z-10 flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-3.5 sm:py-5 space-y-3.5 sm:space-y-4">
+
+    <!-- Ultra-Translucent Liquid Glass 3-Widget Summary Strip -->
+    <div class="grid grid-cols-3 gap-2 sm:gap-3">
+      <!-- Pill 1: All Staff -->
+      <button id="filterAllBtn" onclick="setFilterMode('all')" class="flex items-center justify-between px-3 py-2.5 sm:px-4 sm:py-3 rounded-[20px] sm:rounded-[24px] liquid-glass text-left transition-all">
+        <div class="min-w-0">
+          <div class="text-[10px] sm:text-xs font-semibold glass-text-secondary truncate">Nhân sự</div>
+          <div id="statStaffCount" class="text-base sm:text-xl font-extrabold glass-text-primary leading-tight mt-0.5">20</div>
+        </div>
+        <div class="w-7 h-7 sm:w-9 sm:h-9 rounded-[12px] sm:rounded-[14px] liquid-btn-primary text-white flex items-center justify-center shrink-0">
+          <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+          </svg>
+        </div>
+      </button>
+
+      <!-- Pill 2: Total Areas -->
+      <div class="flex items-center justify-between px-3 py-2.5 sm:px-4 sm:py-3 rounded-[20px] sm:rounded-[24px] liquid-glass">
+        <div class="min-w-0">
+          <div class="text-[10px] sm:text-xs font-semibold glass-text-secondary truncate">Địa bàn</div>
+          <div id="statAreaCount" class="text-base sm:text-xl font-extrabold glass-text-primary leading-tight mt-0.5">53</div>
+        </div>
+        <div class="w-7 h-7 sm:w-9 sm:h-9 rounded-[12px] sm:rounded-[14px] bg-white/25 border border-white/45 text-white flex items-center justify-center shrink-0 shadow-xs">
+          <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Pill 3: Shared Areas Filter -->
+      <button id="filterSharedBtn" onclick="toggleSharedFilter()" class="flex items-center justify-between px-3 py-2.5 sm:px-4 sm:py-3 rounded-[20px] sm:rounded-[24px] liquid-glass text-left transition-all">
+        <div class="min-w-0">
+          <div class="text-[10px] sm:text-xs font-semibold glass-text-secondary truncate">Trùng</div>
+          <div class="flex items-baseline gap-1 mt-0.5">
+            <span id="statSharedCount" class="text-base sm:text-xl font-extrabold text-amber-200 drop-shadow-xs leading-tight">3</span>
+            <span id="sharedFilterBadge" class="text-[10px] font-bold text-amber-200 drop-shadow-xs">Lọc</span>
+          </div>
+        </div>
+        <div class="w-7 h-7 sm:w-9 sm:h-9 rounded-[12px] sm:rounded-[14px] bg-orange-500/35 border border-amber-300/55 text-white flex items-center justify-center shrink-0 shadow-xs">
+          <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/>
+          </svg>
+        </div>
+      </button>
+    </div>
+
+    <!-- Search & iOS Segmented View Switcher Bar -->
+    <div class="flex flex-col sm:flex-row gap-2.5">
+      <div class="relative flex-1">
+        <svg class="w-4 h-4 text-white/85 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+        </svg>
+        <input
+          id="searchInput"
+          type="text"
+          oninput="renderApp()"
+          placeholder="Tìm theo mã NV, tên nhân viên hoặc tên địa bàn..."
+          class="w-full h-11 pl-10 pr-10 rounded-[18px] liquid-input-glass text-sm font-medium outline-none"
+        />
+        <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-white/30 hover:bg-white/50 text-white flex items-center justify-center text-[11px] font-bold transition">
+          ✕
+        </button>
+      </div>
+
+      <div class="flex items-center justify-between sm:justify-end gap-2">
+        <span id="resultLabel" class="text-xs glass-text-secondary font-semibold sm:hidden pl-1">Hiển thị 20 nhân sự</span>
+        <!-- iOS Segmented Glass Control -->
+        <div class="inline-flex rounded-[18px] liquid-glass p-1 shrink-0">
+          <button id="viewCardBtn" onclick="setViewMode('card')" class="px-3.5 py-1.5 rounded-[14px] text-xs font-semibold transition-all flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/>
+            </svg>
+            <span>Dạng thẻ</span>
+          </button>
+          <button id="viewTableBtn" onclick="setViewMode('table')" class="px-3.5 py-1.5 rounded-[14px] text-xs font-semibold transition-all flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+            </svg>
+            <span>Dạng bảng</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Staff Content Container -->
+    <div id="contentContainer"></div>
+
+  </main>
+
+  <!-- Modal: Add / Edit Staff (iOS Liquid Glass Sheet) -->
+  <div id="staffModal" class="hidden fixed inset-0 z-50 bg-slate-950/45 backdrop-blur-md flex items-end sm:items-center justify-center p-0 sm:p-4 text-navy-900">
+    <div class="liquid-glass-elevated w-full sm:max-w-lg rounded-t-[30px] sm:rounded-[30px] overflow-hidden animate-liquid-modal">
+      <div class="sm:hidden flex justify-center pt-2.5">
+        <div class="w-10 h-1 rounded-full bg-slate-400/50"></div>
+      </div>
+      <div class="px-5 py-3.5 border-b border-slate-200/70 flex items-center justify-between">
+        <h2 id="staffModalTitle" class="font-bold text-base text-navy-900">Thêm nhân sự mới</h2>
+        <button onclick="closeStaffModal()" class="w-8 h-8 rounded-full bg-slate-200/70 hover:bg-slate-200 text-slate-600 flex items-center justify-center text-xs font-bold transition">✕</button>
+      </div>
+      <div class="p-5 space-y-4 max-h-[82vh] overflow-y-auto">
+        <input type="hidden" id="editIndex" value="-1" />
+        <div class="grid grid-cols-3 gap-3">
+          <div class="col-span-1">
+            <label class="block text-xs font-semibold text-slate-600 mb-1.5">Mã NV *</label>
+            <input id="staffCodeInput" type="text" placeholder="VD: 30986" class="w-full h-10 px-3 rounded-[14px] liquid-modal-input text-sm font-bold text-navy-900 outline-none" />
+          </div>
+          <div class="col-span-2">
+            <label class="block text-xs font-semibold text-slate-600 mb-1.5">Họ và tên *</label>
+            <input id="staffNameInput" type="text" placeholder="VD: NGUYỄN XUÂN HIẾU" class="w-full h-10 px-3 rounded-[14px] liquid-modal-input text-sm font-bold text-navy-900 uppercase outline-none" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1.5">Danh sách địa bàn phụ trách</label>
+          <div id="modalAreasList" class="flex flex-wrap gap-1.5 min-h-[44px] p-2.5 rounded-[16px] bg-slate-100/80 border border-slate-200/80 mb-2.5"></div>
+          <div class="flex gap-2">
+            <input id="newAreaInput" type="text" onkeydown="if(event.key==='Enter'){event.preventDefault();addAreaTag();}" placeholder="Nhập tên địa bàn (VD: Đại Trạch)..." class="flex-1 h-10 px-3.5 rounded-[14px] liquid-modal-input text-sm text-navy-900 outline-none" />
+            <button type="button" onclick="addAreaTag()" class="h-10 px-4 rounded-[14px] liquid-btn-orange text-white text-xs font-semibold whitespace-nowrap">+ Thêm</button>
+          </div>
+          <p class="text-[11px] text-slate-500 mt-1.5">Có thể nhập nhiều địa bàn ngăn cách bằng dấu chấm phẩy (;) hoặc dấu phẩy (,).</p>
+        </div>
+
+        <div class="pt-3 border-t border-slate-200/70 flex items-center justify-between gap-2">
+          <button id="deleteStaffBtn" type="button" onclick="deleteCurrentStaff()" class="hidden px-3.5 py-2.5 rounded-[14px] bg-red-500/15 hover:bg-red-500/25 border border-red-400/30 text-red-600 text-xs font-semibold transition">
+            Xóa nhân sự
+          </button>
+          <div class="flex items-center gap-2 ml-auto">
+            <button type="button" onclick="closeStaffModal()" class="px-4 py-2.5 rounded-[14px] bg-slate-200/75 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">Hủy</button>
+            <button type="button" onclick="saveStaff()" class="px-5 py-2.5 rounded-[14px] liquid-btn-primary text-white text-xs font-semibold">Lưu thông tin</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Transfer / Share Area (iOS Liquid Glass Sheet) -->
+  <div id="transferModal" class="hidden fixed inset-0 z-50 bg-slate-950/45 backdrop-blur-md flex items-end sm:items-center justify-center p-0 sm:p-4 text-navy-900">
+    <div class="liquid-glass-elevated w-full sm:max-w-md rounded-t-[30px] sm:rounded-[30px] overflow-hidden animate-liquid-modal">
+      <div class="sm:hidden flex justify-center pt-2.5">
+        <div class="w-10 h-1 rounded-full bg-slate-400/50"></div>
+      </div>
+      <div class="px-5 py-3.5 border-b border-slate-200/70 flex items-center justify-between">
+        <h2 class="font-bold text-base text-navy-900">Điều chuyển / Chia sẻ địa bàn</h2>
+        <button onclick="closeTransferModal()" class="w-8 h-8 rounded-full bg-slate-200/70 hover:bg-slate-200 text-slate-600 flex items-center justify-center text-xs font-bold transition">✕</button>
+      </div>
+      <div class="p-5 space-y-4">
+        <div class="p-3.5 rounded-[18px] bg-orange-50/90 border border-orange-200">
+          <div class="text-[11px] font-medium text-slate-600">Địa bàn đang chọn:</div>
+          <div id="transferAreaLabel" class="font-extrabold text-sm text-navy-900 mt-0.5"></div>
+          <div id="transferFromLabel" class="text-xs font-medium text-slate-600 mt-0.5"></div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1.5">Chọn nhân sự tiếp nhận</label>
+          <select id="transferTargetSelect" class="w-full h-11 px-3.5 rounded-[14px] liquid-modal-input text-sm font-semibold text-navy-900 outline-none"></select>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5 pt-1">
+          <button onclick="executeTransfer('move')" class="py-3 px-3 rounded-[16px] liquid-btn-primary text-white text-xs font-semibold">
+            Chuyển hẳn sang người này
+          </button>
+          <button onclick="executeTransfer('share')" class="py-3 px-3 rounded-[16px] liquid-btn-orange text-white text-xs font-semibold">
+            Chia sẻ (cùng phụ trách)
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Backup & Restore (iOS Liquid Glass Sheet) -->
+  <div id="backupModal" class="hidden fixed inset-0 z-50 bg-slate-950/45 backdrop-blur-md flex items-end sm:items-center justify-center p-0 sm:p-4 text-navy-900">
+    <div class="liquid-glass-elevated w-full sm:max-w-md rounded-t-[30px] sm:rounded-[30px] overflow-hidden animate-liquid-modal">
+      <div class="sm:hidden flex justify-center pt-2.5">
+        <div class="w-10 h-1 rounded-full bg-slate-400/50"></div>
+      </div>
+      <div class="px-5 py-3.5 border-b border-slate-200/70 flex items-center justify-between">
+        <h2 class="font-bold text-base text-navy-900">Sao lưu & Xuất dữ liệu</h2>
+        <button onclick="closeBackupModal()" class="w-8 h-8 rounded-full bg-slate-200/70 hover:bg-slate-200 text-slate-600 flex items-center justify-center text-xs font-bold transition">✕</button>
+      </div>
+      <div class="p-5 space-y-2.5">
+        <button onclick="exportJSON()" class="w-full p-3.5 rounded-[18px] liquid-modal-item flex items-center gap-3.5 text-left">
+          <div class="w-10 h-10 rounded-[14px] liquid-btn-primary text-white flex items-center justify-center shrink-0">
+            <svg class="w-4.5 h-4.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+            </svg>
+          </div>
+          <div>
+            <div class="text-sm font-bold text-navy-900">Tải file sao lưu (.JSON)</div>
+            <div class="text-xs text-slate-500">Lưu toàn bộ dữ liệu để khôi phục khi cần</div>
+          </div>
+        </button>
+
+        <label class="w-full p-3.5 rounded-[18px] liquid-modal-item flex items-center gap-3.5 text-left cursor-pointer">
+          <div class="w-10 h-10 rounded-[14px] liquid-btn-orange text-white flex items-center justify-center shrink-0">
+            <svg class="w-4.5 h-4.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
+            </svg>
+          </div>
+          <div>
+            <div class="text-sm font-bold text-navy-900">Khôi phục từ file (.JSON)</div>
+            <div class="text-xs text-slate-500">Nạp lại dữ liệu từ file đã sao lưu trước đó</div>
+          </div>
+          <input type="file" accept=".json" onchange="importJSON(event)" class="hidden" />
+        </label>
+
+        <button onclick="exportCSV()" class="w-full p-3.5 rounded-[18px] liquid-modal-item flex items-center gap-3.5 text-left">
+          <div class="w-10 h-10 rounded-[14px] bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-sm flex items-center justify-center shrink-0">
+            <svg class="w-4.5 h-4.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="text-sm font-bold text-navy-900">Xuất bảng Excel (.CSV)</div>
+            <div class="text-xs text-slate-500">Mở trực tiếp bằng Microsoft Excel / Google Sheets</div>
+          </div>
+        </button>
+
+        <button onclick="copyZaloText()" class="w-full p-3.5 rounded-[18px] liquid-modal-item flex items-center gap-3.5 text-left">
+          <div class="w-10 h-10 rounded-[14px] bg-gradient-to-br from-sky-500 to-blue-600 text-white shadow-sm flex items-center justify-center shrink-0">
+            <svg class="w-4.5 h-4.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/>
+            </svg>
+          </div>
+          <div>
+            <div class="text-sm font-bold text-navy-900">Sao chép danh sách gửi Zalo</div>
+            <div class="text-xs text-slate-500">Định dạng chuẩn [Mã NV] Họ Tên: Địa bàn</div>
+          </div>
+        </button>
+
+        <div class="pt-3 border-t border-slate-200/70 flex justify-between items-center">
+          <button onclick="resetToDefault()" class="text-xs font-semibold text-red-600 hover:underline">Khôi phục mặc định gốc</button>
+          <button onclick="closeBackupModal()" class="px-4 py-2 rounded-[14px] bg-slate-200/75 hover:bg-slate-200 text-xs font-semibold text-navy-900 transition">Đóng</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Confirm Modal -->
+  <div id="confirmModal" class="hidden fixed inset-0 z-[60] bg-slate-950/45 backdrop-blur-md flex items-center justify-center p-4 text-navy-900">
+    <div class="liquid-glass-elevated w-full max-w-sm rounded-[28px] p-5 text-center space-y-4 animate-liquid-modal">
+      <div class="w-12 h-12 rounded-full bg-red-500/15 border border-red-400/30 text-red-600 flex items-center justify-center mx-auto">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+        </svg>
+      </div>
+      <div>
+        <h3 id="confirmTitle" class="font-bold text-base text-navy-900">Xác nhận thao tác</h3>
+        <p id="confirmMessage" class="text-xs text-slate-600 mt-1"></p>
+      </div>
+      <div class="grid grid-cols-2 gap-2.5 pt-1">
+        <button onclick="closeConfirmModal(false)" class="py-2.5 rounded-[14px] bg-slate-200/75 hover:bg-slate-200 text-xs font-semibold text-slate-700 transition">Hủy</button>
+        <button onclick="closeConfirmModal(true)" class="py-2.5 rounded-[14px] bg-gradient-to-br from-red-500 to-rose-600 text-white text-xs font-semibold shadow-sm">Đồng ý</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dynamic Island Style Floating Toast -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-full bg-navy-900/90 backdrop-blur-xl border border-white/25 text-white text-xs font-semibold shadow-2xl opacity-0 pointer-events-none transition-all duration-300 translate-y-2"></div>
+
+  <script>
+    const STORAGE_KEY = 'ql_dia_ban_nhan_su_v3';
+
+    const DEFAULT_DATA = [
+      { code: '30986', name: 'NGUYỄN XUÂN HIẾU', areas: ['Đại Trạch'] },
+      { code: '12031', name: 'NGUYỄN VĂN HUY', areas: ['Đồng Đông'] },
+      { code: '143987', name: 'PHẠM VĂN SỸ', areas: ['Đình Tổ', 'Xuân Quan', 'Bút Tháp'] },
+      { code: '103272', name: 'PHẠM ĐÌNH DŨNG', areas: ['Đồng Đoài', 'Phú Mỹ'] },
+      { code: '73021', name: 'TRỊNH THỊ THƠM', areas: ['Trà Lâm', 'Chợ Dâu', 'Văn Quan'] },
+      { code: '48644', name: 'LẠI VĂN CƯƠNG', areas: ['Phố Dâu', 'Phố Thanh Hoài', 'Khương Tự', 'Lũng Khê', 'TDP Thanh Khê'] },
+      { code: '168206', name: 'NGUYỄN VĂN CƯỜNG', areas: ['1/2 KCN Khai Sơn'] },
+      { code: '143979', name: 'NGUYỄN KHẮC TUẤN', areas: ['Thanh Tương', 'Thanh Hoài', 'Phương Quan', 'TDP Thanh Khê'] },
+      { code: '128246', name: 'PHAN VĂN CƯỜNG', areas: ['Tư Thế', '1/2 KCN Hà Mãn'] },
+      { code: '110779', name: 'NGÔ THỊ HỒNG NGỌC', areas: ['Doãn Hạ', 'Xuân Lê', 'Đức Hiệp'] },
+      { code: '138890', name: 'NGUYỄN THỊ BÌNH', areas: ['Đông Cốc', 'Đại Tự', 'Bùi Xá'] },
+      { code: '82547', name: 'TRẦN VĂN LONG', areas: ['Cụm CN Hà Mãn', 'Công Hà', 'Hà Mãn'] },
+      { code: '144186', name: 'PHẠM SƠN ĐẠT', areas: ['Mãn Xá Đông', 'Mãn Xá Tây', 'Đồng Ngư'] },
+      { code: '155268', name: 'NGUYỄN KIM ĐỨC', areas: ['Cửu Yên', 'Tứ Cờ'] },
+      { code: '110780', name: 'NGUYỄN VĂN CƯỜNG', areas: ['Đa Tiện', 'Thanh Bình', 'Cụm CN Đông Việt', 'Đường đôi Xuân Lâm'] },
+      { code: '143061', name: 'NGUYỄN THÀNH LÂM', areas: ['Trường may', 'KĐT Khai Sơn'] },
+      { code: '107143', name: 'NGUYỄN ĐÌNH ĐẠO', areas: ['Bến Long', 'Liễu Khê', 'Ngọc Tỉnh', 'Liễu Ngạn'] },
+      { code: '163043', name: 'NGUYỄN HỮU TOÀN', areas: ['Doãn Thượng', 'Ngọc Lâm', 'Liễu Lâm'] },
+      { code: '159047', name: 'NGUYỄN DUY PHƯƠNG KHÁNH', areas: ['1/2 KCN Khai Sơn'] },
+      { code: '164691', name: 'BÙI VĂN MẠNH', areas: ['Trường may', 'Á Lữ', 'Đồng Văn'] },
+      { code: '172911', name: 'NGUYỄN VĂN QUANG', areas: ['Á Lữ'] }
+    ];
+
+    let staffList = [];
+    let filterMode = 'all'; // 'all' | 'shared'
+    let viewMode = 'card';  // 'card' | 'table'
+    let tempModalAreas = [];
+    let transferContext = null;
+    let confirmCallback = null;
+
+    function init() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        try {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            staffList = parsed;
+          } else {
+            staffList = JSON.parse(JSON.stringify(DEFAULT_DATA));
+            saveData();
+          }
+        } catch (e) {
+          staffList = JSON.parse(JSON.stringify(DEFAULT_DATA));
+          saveData();
+        }
+      } else {
+        staffList = JSON.parse(JSON.stringify(DEFAULT_DATA));
+        saveData();
+      }
+      renderApp();
+    }
+
+    function saveData() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(staffList));
+    }
+
+    function normalizeText(str) {
+      return (str || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/đ/g, 'd')
+        .trim();
+    }
+
+    function getSharedAreaMap() {
+      const counts = {};
+      staffList.forEach(s => {
+        const seenInStaff = new Set();
+        s.areas.forEach(a => {
+          const key = normalizeText(a);
+          if (key && !seenInStaff.has(key)) {
+            seenInStaff.add(key);
+            counts[key] = (counts[key] || 0) + 1;
+          }
+        });
+      });
+      return counts;
+    }
+
+    function setFilterMode(mode) {
+      filterMode = mode;
+      renderApp();
+    }
+
+    function toggleSharedFilter() {
+      filterMode = filterMode === 'shared' ? 'all' : 'shared';
+      renderApp();
+    }
+
+    function setViewMode(mode) {
+      viewMode = mode;
+      renderApp();
+    }
+
+    function clearSearch() {
+      document.getElementById('searchInput').value = '';
+      renderApp();
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('opacity-0', 'translate-y-2');
+      el.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        el.classList.remove('opacity-100', 'translate-y-0');
+        el.classList.add('opacity-0', 'translate-y-2');
+      }, 2400);
+    }
+
+    function openConfirmModal(message, onConfirm) {
+      document.getElementById('confirmMessage').textContent = message;
+      confirmCallback = onConfirm;
+      document.getElementById('confirmModal').classList.remove('hidden');
+    }
+
+    function closeConfirmModal(accepted) {
+      document.getElementById('confirmModal').classList.add('hidden');
+      if (accepted && typeof confirmCallback === 'function') {
+        confirmCallback();
+      }
+      confirmCallback = null;
+    }
+
+    function renderApp() {
+      const sharedMap = getSharedAreaMap();
+      const sharedAreaKeys = Object.keys(sharedMap).filter(k => sharedMap[k] > 1);
+      const totalAssignments = staffList.reduce((acc, s) => acc + s.areas.length, 0);
+
+      document.getElementById('statStaffCount').textContent = staffList.length;
+      document.getElementById('statAreaCount').textContent = totalAssignments;
+      document.getElementById('statSharedCount').textContent = sharedAreaKeys.length;
+
+      // Update filter pill styles (Ultra-translucent active states)
+      const allBtn = document.getElementById('filterAllBtn');
+      const sharedBtn = document.getElementById('filterSharedBtn');
+      const sharedBadge = document.getElementById('sharedFilterBadge');
+
+      if (filterMode === 'all') {
+        allBtn.className = 'flex items-center justify-between px-3 py-2.5 sm:px-4 sm:py-3 rounded-[20px] sm:rounded-[24px] liquid-glass ring-2 ring-white/80 bg-white/25 text-left transition-all';
+        sharedBtn.className = 'flex items-center justify-between px-3 py-2.5 sm:px-4 sm:py-3 rounded-[20px] sm:rounded-[24px] liquid-glass hover:bg-white/25 text-left transition-all';
+        sharedBadge.textContent = 'Lọc';
+      } else {
+        allBtn.className = 'flex items-center justify-between px-3 py-2.5 sm:px-4 sm:py-3 rounded-[20px] sm:rounded-[24px] liquid-glass hover:bg-white/25 text-left transition-all';
+        sharedBtn.className = 'flex items-center justify-between px-3 py-2.5 sm:px-4 sm:py-3 rounded-[20px] sm:rounded-[24px] liquid-glass ring-2 ring-amber-300 bg-orange-500/30 text-left transition-all';
+        sharedBadge.textContent = 'Đang lọc';
+      }
+
+      // Update iOS Segmented View Switcher
+      const viewCardBtn = document.getElementById('viewCardBtn');
+      const viewTableBtn = document.getElementById('viewTableBtn');
+      if (viewMode === 'card') {
+        viewCardBtn.className = 'px-3.5 py-1.5 rounded-[14px] text-xs font-semibold liquid-btn-primary text-white transition-all flex items-center gap-1.5';
+        viewTableBtn.className = 'px-3.5 py-1.5 rounded-[14px] text-xs font-semibold glass-text-secondary hover:text-white transition-all flex items-center gap-1.5';
+      } else {
+        viewTableBtn.className = 'px-3.5 py-1.5 rounded-[14px] text-xs font-semibold liquid-btn-primary text-white transition-all flex items-center gap-1.5';
+        viewCardBtn.className = 'px-3.5 py-1.5 rounded-[14px] text-xs font-semibold glass-text-secondary hover:text-white transition-all flex items-center gap-1.5';
+      }
+
+      const rawQuery = document.getElementById('searchInput').value;
+      const query = normalizeText(rawQuery);
+      document.getElementById('clearSearchBtn').classList.toggle('hidden', !rawQuery);
+
+      const filtered = staffList
+        .map((staff, idx) => ({ ...staff, originalIndex: idx }))
+        .filter(staff => {
+          if (filterMode === 'shared') {
+            const hasShared = staff.areas.some(a => sharedMap[normalizeText(a)] > 1);
+            if (!hasShared) return false;
+          }
+          if (!query) return true;
+          const matchCode = normalizeText(staff.code).includes(query);
+          const matchName = normalizeText(staff.name).includes(query);
+          const matchArea = staff.areas.some(a => normalizeText(a).includes(query));
+          return matchCode || matchName || matchArea;
+        });
+
+      document.getElementById('resultLabel').textContent = `Hiển thị ${filtered.length} nhân sự`;
+
+      const container = document.getElementById('contentContainer');
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="liquid-glass rounded-[28px] p-10 text-center">
+            <div class="w-14 h-14 rounded-full bg-white/25 border border-white/45 text-white flex items-center justify-center mx-auto mb-3 shadow-xs">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+              </svg>
+            </div>
+            <p class="text-sm font-bold glass-text-primary">Không tìm thấy dữ liệu phù hợp</p>
+            <p class="text-xs glass-text-secondary mt-1">Thử thay đổi từ khóa tìm kiếm hoặc đặt lại bộ lọc.</p>
+            <button onclick="resetFilters()" class="mt-4 px-5 py-2.5 rounded-[14px] liquid-btn-primary text-white text-xs font-semibold">Xem tất cả nhân sự</button>
+          </div>
+        `;
+        return;
+      }
+
+      if (viewMode === 'card') {
+        container.innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
+            ${filtered.map(staff => renderCard(staff, sharedMap, query)).join('')}
+          </div>
+        `;
+      } else {
+        container.innerHTML = `
+          <div class="liquid-glass rounded-[26px] overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-white/20 border-b border-white/35 glass-text-primary text-xs uppercase tracking-wider">
+                    <th class="py-3.5 px-4 font-bold w-24">Mã NV</th>
+                    <th class="py-3.5 px-4 font-bold min-w-[170px]">Họ và tên</th>
+                    <th class="py-3.5 px-4 font-bold">Địa bàn phụ trách</th>
+                    <th class="py-3.5 px-4 font-bold text-right w-20">Sửa</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-white/25 text-sm">
+                  ${filtered.map(staff => renderTableRow(staff, sharedMap, query)).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function resetFilters() {
+      filterMode = 'all';
+      document.getElementById('searchInput').value = '';
+      renderApp();
+    }
+
+    function renderAreaPill(staffIdx, area, sharedMap, query) {
+      const key = normalizeText(area);
+      const count = sharedMap[key] || 1;
+      const isShared = count > 1;
+      const isMatch = query && key.includes(query);
+
+      let classes = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[12px] text-xs font-semibold cursor-pointer ';
+      if (isMatch) {
+        classes += 'liquid-btn-primary text-white ring-2 ring-amber-300';
+      } else if (isShared) {
+        classes += 'liquid-pill-shared';
+      } else {
+        classes += 'liquid-pill';
+      }
+
+      const safeArea = area.replace(/'/g, "\\'");
+      return `
+        <button onclick="openTransferModal(${staffIdx}, '${safeArea}')" title="Nhấn để chuyển giao hoặc chia sẻ địa bàn" class="${classes}">
+          <span>${area}</span>
+          ${isShared ? `<span class="px-1.5 py-0.2 rounded-full bg-brand-orange text-white text-[10px] font-extrabold shadow-2xs">${count}</span>` : ''}
+        </button>
+      `;
+    }
+
+    function renderCard(staff, sharedMap, query) {
+      return `
+        <div class="liquid-glass-card rounded-[24px] p-4 flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-2 pb-3 border-b border-white/30">
+              <div class="min-w-0">
+                <div class="flex items-center gap-2">
+                  <span class="px-2.5 py-0.5 rounded-[10px] liquid-btn-primary text-white text-[11px] font-bold tracking-wide">${staff.code}</span>
+                  <span class="text-[11px] font-semibold glass-text-secondary">${staff.areas.length} địa bàn</span>
+                </div>
+                <h3 class="font-bold text-sm glass-text-primary mt-1.5 truncate">${staff.name}</h3>
+              </div>
+              <button onclick="openStaffModal(${staff.originalIndex})" title="Chỉnh sửa nhân sự & địa bàn" class="w-8.5 h-8.5 p-2 rounded-[12px] liquid-btn-glass glass-text-primary hover:text-amber-200 flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/>
+                </svg>
+              </button>
+            </div>
+
+            <div class="pt-3 flex flex-wrap gap-1.5">
+              ${staff.areas.length > 0
+                ? staff.areas.map(area => renderAreaPill(staff.originalIndex, area, sharedMap, query)).join('')
+                : '<span class="text-xs italic glass-text-secondary">Chưa phân công địa bàn</span>'
+              }
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderTableRow(staff, sharedMap, query) {
+      return `
+        <tr class="hover:bg-white/15 transition-colors">
+          <td class="py-3.5 px-4 align-top">
+            <span class="px-2.5 py-0.5 rounded-[10px] liquid-btn-primary text-white text-xs font-bold">${staff.code}</span>
+          </td>
+          <td class="py-3.5 px-4 align-top font-bold glass-text-primary text-xs sm:text-sm">
+            ${staff.name}
+          </td>
+          <td class="py-3.5 px-4 align-top">
+            <div class="flex flex-wrap gap-1.5">
+              ${staff.areas.length > 0
+                ? staff.areas.map(area => renderAreaPill(staff.originalIndex, area, sharedMap, query)).join('')
+                : '<span class="text-xs italic glass-text-secondary">Chưa có địa bàn</span>'
+              }
+            </div>
+          </td>
+          <td class="py-3.5 px-4 align-top text-right">
+            <button onclick="openStaffModal(${staff.originalIndex})" class="inline-flex w-8.5 h-8.5 p-2 rounded-[12px] liquid-btn-glass glass-text-primary hover:text-amber-200 items-center justify-center">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/>
+              </svg>
+            </button>
+          </td>
+        </tr>
+      `;
+    }
+
+    // Staff Modal Logic
+    function openStaffModal(index = -1) {
+      document.getElementById('editIndex').value = index;
+      const deleteBtn = document.getElementById('deleteStaffBtn');
+
+      if (index >= 0) {
+        const s = staffList[index];
+        document.getElementById('staffModalTitle').textContent = 'Chỉnh sửa nhân sự & địa bàn';
+        document.getElementById('staffCodeInput').value = s.code;
+        document.getElementById('staffNameInput').value = s.name;
+        tempModalAreas = [...s.areas];
+        deleteBtn.classList.remove('hidden');
+      } else {
+        document.getElementById('staffModalTitle').textContent = 'Thêm nhân sự mới';
+        document.getElementById('staffCodeInput').value = '';
+        document.getElementById('staffNameInput').value = '';
+        tempModalAreas = [];
+        deleteBtn.classList.add('hidden');
+      }
+
+      document.getElementById('newAreaInput').value = '';
+      renderModalAreas();
+      document.getElementById('staffModal').classList.remove('hidden');
+    }
+
+    function closeStaffModal() {
+      document.getElementById('staffModal').classList.add('hidden');
+    }
+
+    function renderModalAreas() {
+      const box = document.getElementById('modalAreasList');
+      if (tempModalAreas.length === 0) {
+        box.innerHTML = '<span class="text-xs text-slate-400 italic py-1 px-1">Chưa có địa bàn nào...</span>';
+        return;
+      }
+      box.innerHTML = tempModalAreas.map((area, i) => `
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[11px] bg-white border border-slate-200/90 shadow-2xs text-xs font-semibold text-navy-900">
+          <span>${area}</span>
+          <button type="button" onclick="removeModalArea(${i})" class="text-slate-400 hover:text-red-600 font-bold">✕</button>
+        </span>
+      `).join('');
+    }
+
+    function addAreaTag() {
+      const input = document.getElementById('newAreaInput');
+      const raw = input.value.trim();
+      if (!raw) return;
+      const parts = raw.split(/[;,]+/).map(p => p.trim()).filter(Boolean);
+      parts.forEach(p => {
+        if (!tempModalAreas.some(existing => normalizeText(existing) === normalizeText(p))) {
+          tempModalAreas.push(p);
+        }
+      });
+      input.value = '';
+      renderModalAreas();
+    }
+
+    function removeModalArea(i) {
+      tempModalAreas.splice(i, 1);
+      renderModalAreas();
+    }
+
+    function saveStaff() {
+      const index = parseInt(document.getElementById('editIndex').value, 10);
+      const code = document.getElementById('staffCodeInput').value.trim();
+      const name = document.getElementById('staffNameInput').value.trim().toUpperCase();
+
+      const pendingArea = document.getElementById('newAreaInput').value.trim();
+      if (pendingArea) {
+        pendingArea.split(/[;,]+/).map(p => p.trim()).filter(Boolean).forEach(p => {
+          if (!tempModalAreas.some(existing => normalizeText(existing) === normalizeText(p))) {
+            tempModalAreas.push(p);
+          }
+        });
+      }
+
+      if (!code || !name) {
+        showToast('Vui lòng nhập đầy đủ Mã NV và Họ tên');
+        return;
+      }
+
+      if (index >= 0) {
+        staffList[index] = { code, name, areas: [...tempModalAreas] };
+        showToast('Đã cập nhật thông tin nhân sự');
+      } else {
+        staffList.push({ code, name, areas: [...tempModalAreas] });
+        showToast('Đã thêm nhân sự mới');
+      }
+
+      saveData();
+      closeStaffModal();
+      renderApp();
+    }
+
+    function deleteCurrentStaff() {
+      const index = parseInt(document.getElementById('editIndex').value, 10);
+      if (index >= 0) {
+        openConfirmModal(`Bạn có chắc muốn xóa nhân sự ${staffList[index].name}?`, () => {
+          staffList.splice(index, 1);
+          saveData();
+          closeStaffModal();
+          renderApp();
+          showToast('Đã xóa nhân sự');
+        });
+      }
+    }
+
+    // Transfer Modal Logic
+    function openTransferModal(fromIdx, areaName) {
+      transferContext = { fromIdx, areaName };
+      const fromStaff = staffList[fromIdx];
+      document.getElementById('transferAreaLabel').textContent = areaName;
+      document.getElementById('transferFromLabel').textContent = `Hiện tại: [${fromStaff.code}] ${fromStaff.name}`;
+
+      const select = document.getElementById('transferTargetSelect');
+      select.innerHTML = staffList
+        .map((s, idx) => ({ s, idx }))
+        .filter(item => item.idx !== fromIdx)
+        .map(item => `<option value="${item.idx}">[${item.s.code}] ${item.s.name}</option>`)
+        .join('');
+
+      document.getElementById('transferModal').classList.remove('hidden');
+    }
+
+    function closeTransferModal() {
+      document.getElementById('transferModal').classList.add('hidden');
+      transferContext = null;
+    }
+
+    function executeTransfer(mode) {
+      if (!transferContext) return;
+      const { fromIdx, areaName } = transferContext;
+      const toIdx = parseInt(document.getElementById('transferTargetSelect').value, 10);
+      if (isNaN(toIdx)) return;
+
+      const targetStaff = staffList[toIdx];
+      const alreadyHas = targetStaff.areas.some(a => normalizeText(a) === normalizeText(areaName));
+      if (!alreadyHas) {
+        targetStaff.areas.push(areaName);
+      }
+
+      if (mode === 'move') {
+        staffList[fromIdx].areas = staffList[fromIdx].areas.filter(a => normalizeText(a) !== normalizeText(areaName));
+        showToast(`Đã chuyển "${areaName}" sang ${targetStaff.name}`);
+      } else {
+        showToast(`Đã chia sẻ "${areaName}" cho ${targetStaff.name}`);
+      }
+
+      saveData();
+      closeTransferModal();
+      renderApp();
+    }
+
+    // Backup & Restore Logic
+    function openBackupModal() {
+      document.getElementById('backupModal').classList.remove('hidden');
+    }
+
+    function closeBackupModal() {
+      document.getElementById('backupModal').classList.add('hidden');
+    }
+
+    function exportJSON() {
+      const dataStr = JSON.stringify(staffList, null, 2);
+      const blob = new Blob([dataStr], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const date = new Date().toISOString().slice(0, 10);
+      a.href = url;
+      a.download = `sao-luu-dia-ban-${date}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Đã tải file sao lưu JSON');
+    }
+
+    function importJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const imported = JSON.parse(e.target.result);
+          if (Array.isArray(imported) && imported.every(item => item.code && item.name && Array.isArray(item.areas))) {
+            staffList = imported;
+            saveData();
+            renderApp();
+            closeBackupModal();
+            showToast(`Đã khôi phục ${staffList.length} nhân sự`);
+          } else {
+            showToast('File không đúng định dạng dữ liệu');
+          }
+        } catch (err) {
+          showToast('Lỗi đọc file JSON');
+        }
+        event.target.value = '';
+      };
+      reader.readAsText(file);
+    }
+
+    function exportCSV() {
+      const rows = [['Mã nhân viên', 'Họ và tên', 'Địa bàn phụ trách']];
+      staffList.forEach(s => {
+        rows.push([s.code, s.name, s.areas.join('; ')]);
+      });
+      const csvContent = '\uFEFF' + rows.map(r => r.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(',')).join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const date = new Date().toISOString().slice(0, 10);
+      a.href = url;
+      a.download = `danh-sach-dia-ban-${date}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Đã xuất file Excel (.CSV)');
+    }
+
+    function copyZaloText() {
+      const text = staffList
+        .map(s => `[${s.code}] ${s.name}: ${s.areas.join('; ')}`)
+        .join('\n');
+
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('Đã sao chép danh sách chuẩn Zalo');
+        closeBackupModal();
+      } catch (err) {
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(text).then(() => {
+            showToast('Đã sao chép danh sách chuẩn Zalo');
+            closeBackupModal();
+          });
+        }
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function resetToDefault() {
+      openConfirmModal('Khôi phục toàn bộ dữ liệu về danh sách 21 nhân sự chuẩn từ bản sao lưu?', () => {
+        staffList = JSON.parse(JSON.stringify(DEFAULT_DATA));
+        saveData();
+        renderApp();
+        closeBackupModal();
+        showToast('Đã khôi phục dữ liệu gốc');
+      });
+    }
+
+    init();
+  </script>
+</body>
+</html>
